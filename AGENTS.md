@@ -36,6 +36,12 @@ Validate generated output before committing:
 python3 scripts/validate_data.py docs/data/tlg0059004.json
 ```
 
+## Pipeline Notes
+- Run scripts from the repository root: `build_vocab.py` imports its sibling `stop_words.py` through `scripts/`.
+- Run `build_lexicon.py` once before `build_vocab.py`; it downloads the Perseus LSJ XML into `data/lexica/` (git-ignored, large) and builds `data/lexicon/lsj_shortdefs.json`.
+- `build_vocab.py` writes `docs/data/<work_id>.json` and updates `docs/data/works.json`, the index the frontend reads. No API key is needed.
+- Optional: `python3 scripts/enrich_definitions.py docs/data/<work_id>.json` adds `context_definition` and `contexts[].translation` through the Claude API. It needs `ANTHROPIC_API_KEY` and the `anthropic` package; `--dry-run` previews without API calls, `--force` re-enriches every word. The frontend works without these fields.
+
 ## Coding Style & Naming Conventions
 Use 4-space indentation in Python and 2-space indentation in JS/CSS to match the existing files. Prefer `snake_case` for Python functions and files, `camelCase` for JavaScript functions, and descriptive flat module names such as `questions.js` or `storage.js`. Keep browser code framework-free and modular; keep script entry points runnable from the repository root.
 
@@ -43,6 +49,6 @@ Use 4-space indentation in Python and 2-space indentation in JS/CSS to match the
 There is no formal automated test suite yet. The minimum bar is: run `validate_data.py` on changed JSON output and manually verify the affected flow in a local browser session. For pipeline changes, test with a real XML file from `texts/` and confirm regenerated data lands in `docs/data/`.
 
 ## Commit & Pull Request Guidelines
-Git history is not available in this workspace, so follow a simple imperative style for commits, for example: `Add section reference support to vocab builder`. Keep subjects under 72 characters and group related code and generated data in the same change only when they must ship together.
+Follow a simple imperative style for commits, for example: `Add section reference support to vocab builder`. Keep subjects under 72 characters and group related code and generated data in the same change only when they must ship together.
 
 PRs should include a short description, the commands run for validation, and screenshots for visible UI changes. If a PR changes generated JSON, note the source file and script used to regenerate it.
