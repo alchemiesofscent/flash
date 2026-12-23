@@ -5,7 +5,7 @@ Uses CLTK for lemmatization and the Perseus LSJ lexicon for definitions.
 No LLM or API keys required.
 
 Usage:
-    python scripts/build_vocab.py texts/tlg0059004.xml
+    python scripts/build_vocab.py texts/<work_id>.xml
 """
 
 import argparse

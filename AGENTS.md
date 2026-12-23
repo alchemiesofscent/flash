@@ -3,7 +3,7 @@
 ## Project Structure & Module Organization
 `docs/` is the deployable static site for GitHub Pages. Keep UI assets there: `docs/index.html`, `docs/css/styles.css`, and ES module files in `docs/js/`. Generated vocabulary JSON lives in `docs/data/`.
 
-`scripts/` contains the Python data pipeline: `build_lexicon.py`, `build_vocab.py`, and `validate_data.py`. Source TEI XML belongs in `texts/`. Lexicon source and generated lookup data live under `data/lexica/` and `data/lexicon/`. Treat `docs/data/*.json` and `data/lexicon/lsj_shortdefs.json` as generated artifacts.
+`scripts/` contains the Python data pipeline: `build_lexicon.py`, `build_vocab.py`, and `validate_data.py`. Source TEI XML belongs in `texts/`; use openly licensed texts only and record their origin in `texts/README.md`. Lexicon source and generated lookup data live under `data/lexica/` and `data/lexicon/`. Treat `docs/data/*.json` and `data/lexicon/lsj_shortdefs.json` as generated artifacts.
 
 ## Build, Test, and Development Commands
 Install Python dependencies with:
@@ -27,8 +27,10 @@ python3 scripts/build_lexicon.py
 Generate vocab JSON from a TEI source:
 
 ```bash
-python3 scripts/build_vocab.py texts/tlg0059004.xml
+python3 scripts/build_vocab.py texts/<work_id>.xml
 ```
+
+The output is named after the file, so `<work_id>` becomes the work's ID. The two Perseus files now in `texts/` keep their Perseus names; `build_vocab.py` has not been run on their layout (see `texts/README.md`).
 
 Validate generated output before committing:
 
@@ -40,6 +42,7 @@ python3 scripts/validate_data.py docs/data/tlg0059004.json
 - Run scripts from the repository root: `build_vocab.py` imports its sibling `stop_words.py` through `scripts/`.
 - Run `build_lexicon.py` once before `build_vocab.py`; it downloads the Perseus LSJ XML into `data/lexica/` (git-ignored, large) and builds `data/lexicon/lsj_shortdefs.json`.
 - `build_vocab.py` writes `docs/data/<work_id>.json` and updates `docs/data/works.json`, the index the frontend reads. No API key is needed.
+- `python3 scripts/resource_contexts.py texts/<source>.xml docs/data/<work_id>.json` replaces the example sentences of an existing vocab file with the same passages from an open TEI text, keeping IDs, definitions and translations. Add `--check` to verify without writing.
 - Optional: `python3 scripts/enrich_definitions.py docs/data/<work_id>.json` adds `context_definition` and `contexts[].translation` through the Claude API. It needs `ANTHROPIC_API_KEY` and the `anthropic` package; `--dry-run` previews without API calls, `--force` re-enriches every word. The frontend works without these fields.
 
 ## Coding Style & Naming Conventions

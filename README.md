@@ -33,11 +33,14 @@ docs/                   # Static site (GitHub Pages root)
 scripts/
 ├── build_vocab.py      # TEI XML → vocab JSON pipeline
 ├── build_lexicon.py    # Perseus LSJ XML → lexicon JSON
+├── resource_contexts.py # Take example sentences from an open TEI text
 ├── stop_words.py       # Greek stop word list
 └── validate_data.py    # JSON schema validation
 
-texts/
-└── tlg0059004.xml      # Source TEI XML (Plato's Phaedo)
+texts/                  # Source TEI XML from the Perseus Digital Library
+├── README.md           # Where the texts come from and their licence
+├── tlg0059.tlg004.perseus-grc2.xml   # Plato's Phaedo
+└── tlg0086.tlg035.perseus-grc2.xml   # Aristotle's Politics
 ```
 
 ## Features
@@ -91,3 +94,8 @@ Enable GitHub Pages with source set to `main` branch, `/docs` folder.
 - Vanilla HTML/CSS/JS (ES modules, no build tools, no frameworks)
 - Python 3.10+ with CLTK for NLP
 - Perseus LSJ lexicon for definitions (no AI/API dependency)
+
+## Sources and licence of the texts
+
+The Greek example sentences come from the Perseus Digital Library and are
+available under CC BY-SA 4.0. See [texts/README.md](texts/README.md).
